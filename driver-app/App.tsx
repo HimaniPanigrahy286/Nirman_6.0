@@ -86,10 +86,17 @@ function LoginScreen({ onSwitchToRegister }: { onSwitchToRegister: () => void })
   }, [loading]);
 
   const handleLogin = async (eUser?: string, ePass?: string) => {
+    if (loading) return;
+    const targetEmail = (eUser ?? email).trim().toLowerCase();
+    const targetPass = ePass ?? password;
+    if (!targetEmail || !targetPass) {
+      setError("Please enter your email and password.");
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
-      await login(eUser || email, ePass || password);
+      await login(targetEmail, targetPass);
     } catch (err) {
       setError(describeApiError(err));
     } finally {
@@ -451,7 +458,14 @@ export default function App(): JSX.Element {
     });
     setAccessToken(tokens.access_token, tokens.expires_in);
     await SessionStore.save(tokens.refresh_token);
-    const me = await api<UserOut>("/users/me");
+    let me: UserOut;
+    try {
+      me = await api<UserOut>("/users/me");
+    } catch (err) {
+      await SessionStore.clear();
+      setAccessToken(null);
+      throw err;
+    }
     if (!me.roles.includes("driver")) {
       await SessionStore.clear();
       setAccessToken(null);

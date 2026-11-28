@@ -126,6 +126,6 @@ Write-Host ""
 Write-Host "==================================================================" -ForegroundColor Cyan
 Write-Host "Tunnel URL : $tunnelUrl" -ForegroundColor Green
 Write-Host "Healthz    : $healthz" -ForegroundColor Green
-Write-Host "Scan expo-qr.png in Expo Go, then log in with driver@parksmart.demo / DemoPass1234" -ForegroundColor Green
+Write-Host "Scan expo-qr.png in Expo Go, then log in with driver@parksmart.demo / correct-horse-battery-demo" -ForegroundColor Green
 Write-Host "Or paste this URL manually in Expo Go: $expoUrl" -ForegroundColor Yellow
 Write-Host "==================================================================" -ForegroundColor Cyan

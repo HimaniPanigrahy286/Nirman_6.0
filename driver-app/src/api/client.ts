@@ -69,7 +69,10 @@ export function describeApiError(err: unknown): string {
       if (err.code === "ACCOUNT_PENDING_APPROVAL") {
         return "Your account is waiting for approval.";
       }
-      return "Access denied.";
+      if (__DEV__ && err.endpoint) {
+        return `403 on ${err.endpoint}: ${err.message || "Access denied."}`;
+      }
+      return err.message || "Access denied.";
     }
     if (err.status === 404) {
       return err.message || "Resource not found.";
