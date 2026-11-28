@@ -46,7 +46,7 @@ function formatSchedule(zone: ZoneOut): string {
 /** Union of bay.permitted_vehicle_categories; falls back to the zone kind when bays are not available. */
 function formatVehicles(zone: ZoneOut, bays: BayOut[] | null): string {
   const cats = new Set<VehicleCategory>();
-  (bays ?? []).forEach((b) => b.permitted_vehicle_categories.forEach((c) => cats.add(c)));
+  (bays ?? []).forEach((b) => (b.permitted_vehicle_categories ?? []).forEach((c) => cats.add(c)));
   if (cats.size > 0) return [...cats].map((c) => CATEGORY_LABEL[c]).join(", ");
   return `${zone.kind[0]?.toUpperCase()}${zone.kind.slice(1)} zone — categories not listed`;
 }
