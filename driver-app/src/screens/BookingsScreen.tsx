@@ -310,30 +310,30 @@ export function BookingsScreen(): JSX.Element {
 
 const styles = StyleSheet.create({
   tabsRow: { flexDirection: "row", paddingHorizontal: 16, paddingTop: 12, gap: 8 },
-  tab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14, backgroundColor: "#1E293B", borderWidth: 1, borderColor: "#334155" },
-  tabActive: { backgroundColor: "#0284C7", borderColor: "#38BDF8" },
-  tabText: { color: "#CBD5E1", fontSize: 12, fontWeight: "600" },
-  tabTextActive: { color: "#FFFFFF", fontWeight: "800" },
-  pendingNote: { marginTop: 12, color: "#FDE68A", fontSize: 12, fontWeight: "600" },
-  input: { backgroundColor: "#0F172A", borderRadius: 8, borderWidth: 1, borderColor: "#334155", paddingHorizontal: 12, paddingVertical: 9, color: "#F8FAFC", fontSize: 14, flex: 1 },
+  tab: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 14, backgroundColor: "#171717", borderWidth: 1, borderColor: "#171717" },
+  tabActive: { backgroundColor: "#A66BFF", borderColor: "#171717" },
+  tabText: { color: "#FFF21A", fontSize: 12, fontWeight: "600" },
+  tabTextActive: { color: "#171717", fontWeight: "800" },
+  pendingNote: { marginTop: 12, color: "#FFF21A", fontSize: 12, fontWeight: "600" },
+  input: { backgroundColor: "#171717", borderRadius: 8, borderWidth: 1, borderColor: "#171717", paddingHorizontal: 12, paddingVertical: 9, color: "#FFF21A", fontSize: 14, flex: 1 },
   inputRow: { flexDirection: "row", gap: 8, marginTop: 8 },
-  inputLabel: { color: "#94A3B8", fontSize: 11, fontWeight: "700", marginTop: 14, letterSpacing: 0.5 },
+  inputLabel: { color: "#171717", fontSize: 11, fontWeight: "700", marginTop: 14, letterSpacing: 0.5 },
   modalError: { color: "#FCA5A5", fontSize: 12, marginTop: 8 },
   container: {
     flex: 1,
-    backgroundColor: "#0F172A",
+    backgroundColor: "#FFF21A",
   },
   listContent: {
     padding: 16,
     paddingBottom: 32,
   },
   card: {
-    backgroundColor: "#1E293B",
+    backgroundColor: "#171717",
     borderRadius: 14,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#334155",
+    borderColor: "#171717",
   },
   cardHeader: {
     flexDirection: "row",
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   btnPrimary: {
-    backgroundColor: "#0284C7",
+    backgroundColor: "#A66BFF",
   },
   btnSuccess: {
     backgroundColor: "#16A34A",

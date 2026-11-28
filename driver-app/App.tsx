@@ -342,18 +342,18 @@ function MainTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
-        headerStyle: { backgroundColor: "#0F172A" },
-        headerTintColor: "#F8FAFC",
+        headerStyle: { backgroundColor: "#171717" },
+        headerTintColor: "#FFF21A",
         headerTitleStyle: { fontWeight: "800", fontSize: 18 },
         tabBarStyle: {
-          backgroundColor: "#0F172A",
-          borderTopColor: "#1E293B",
+          backgroundColor: "#171717",
+          borderTopColor: "#171717",
           height: Platform.OS === "ios" ? 84 : 64,
           paddingBottom: Platform.OS === "ios" ? 24 : 10,
           paddingTop: 8,
         },
-        tabBarActiveTintColor: "#38BDF8",
-        tabBarInactiveTintColor: "#64748B",
+        tabBarActiveTintColor: "#A66BFF",
+        tabBarInactiveTintColor: "#FFF21A",
         tabBarLabelStyle: { fontSize: 11, fontWeight: "700" },
       }}
     >

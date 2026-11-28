@@ -491,17 +491,17 @@ export function MapScreen({ navigation }: { navigation: any }): JSX.Element {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0F172A",
+    backgroundColor: "#FFF21A",
   },
   timeHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    backgroundColor: "#1E293B",
+    backgroundColor: "#171717",
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: "#334155",
+    borderBottomColor: "#171717",
   },
   timeHeaderLeft: {
     flexDirection: "row",
@@ -620,7 +620,7 @@ const styles = StyleSheet.create({
   },
   listContainer: {
     flex: 1,
-    backgroundColor: "#0F172A",
+    backgroundColor: "#FFF21A",
     borderTopLeftRadius: 18,
     borderTopRightRadius: 18,
     paddingTop: 12,
@@ -635,25 +635,25 @@ const styles = StyleSheet.create({
   listTitle: {
     fontSize: 12,
     fontWeight: "800",
-    color: "#94A3B8",
+    color: "#171717",
     letterSpacing: 0.6,
   },
   zoneCountText: {
     fontSize: 12,
     fontWeight: "700",
-    color: "#38BDF8",
+    color: "#A66BFF",
   },
   listContent: {
     paddingHorizontal: 16,
     paddingBottom: 24,
   },
   card: {
-    backgroundColor: "#1E293B",
+    backgroundColor: "#171717",
     borderRadius: 14,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: "#334155",
+    borderColor: "#171717",
   },
   cardHeader: {
     flexDirection: "row",
