@@ -219,7 +219,7 @@ export function MapScreen({ navigation }: { navigation: any }): JSX.Element {
   const fetchNearbyZones = useCallback(async () => {
     setError(null);
     try {
-      const data = await api<NearbyZoneOut[]>("/zones/nearby", {
+      let data = await api<NearbyZoneOut[]>("/zones/nearby", {
         query: {
           lat: userLocation.lat,
           lon: userLocation.lon,
@@ -227,6 +227,16 @@ export function MapScreen({ navigation }: { navigation: any }): JSX.Element {
           vehicle_category: selectedCategory,
         },
       });
+      if (data.length === 0) {
+        data = await api<NearbyZoneOut[]>("/zones/nearby", {
+          query: {
+            lat: BHUBANESWAR_CENTER.lat,
+            lon: BHUBANESWAR_CENTER.lon,
+            radius_m: 15000,
+            vehicle_category: selectedCategory,
+          },
+        });
+      }
       // Sort by distance ascending
       const sorted = [...data].sort((a, b) => a.distance_m - b.distance_m);
       setZones(sorted);

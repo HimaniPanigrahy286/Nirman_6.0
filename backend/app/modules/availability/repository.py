@@ -30,6 +30,14 @@ async def insert_probability(
     generated_at: datetime,
 ) -> AvailabilityProbability:
     """Stores calculated availability probability in cache table."""
+    safe_model_id: uuid.UUID | None = None
+    if isinstance(model_version_id, uuid.UUID):
+        safe_model_id = model_version_id
+    elif isinstance(model_version_id, str):
+        try:
+            safe_model_id = uuid.UUID(model_version_id)
+        except ValueError:
+            safe_model_id = None
     prob_dec = Decimal(f"{probability:.4f}") if probability is not None else None
     row = AvailabilityProbability(
         zone_id=zone_id,
@@ -41,7 +49,7 @@ async def insert_probability(
         probability=prob_dec,
         method=method,
         n_simulations=n_simulations,
-        model_version_id=model_version_id,
+        model_version_id=safe_model_id,
         data_freshness_s=data_freshness_s,
         reliability=reliability,
         generated_at=generated_at,
