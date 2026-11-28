@@ -19,8 +19,12 @@ ALLOWED_EXTS = {".mp4", ".webm", ".mov"}
 
 def _video_dir() -> Path:
     settings = get_settings()
-    base = Path(__file__).resolve().parents[4]  # repo root
-    return (base / settings.demo_videos).resolve()
+    repo_root = Path(__file__).resolve().parents[4]  # repo root
+    raw = settings.demo_videos.lstrip("./").lstrip("../")
+    candidate = (repo_root / raw).resolve()
+    if candidate.exists():
+        return candidate
+    return (repo_root / "data").resolve()
 
 
 def _list_video_files() -> list[Path]:
