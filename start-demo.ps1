@@ -34,11 +34,11 @@ if (-not (Get-Command cloudflared -ErrorAction SilentlyContinue)) {
 if (Test-Path $TunnelLog) { Remove-Item $TunnelLog -Force }
 Write-Host "[2/5] Starting Cloudflare quick tunnel to http://localhost:8000..." -ForegroundColor Yellow
 Start-Process -FilePath "cloudflared" `
-    -ArgumentList "tunnel", "--url", "http://localhost:8000", "--logfile", $TunnelLog `
+    -ArgumentList "tunnel", "--protocol", "http2", "--url", "http://localhost:8000", "--logfile", $TunnelLog `
     -WindowStyle Minimized
 
 $tunnelUrl = $null
-for ($i = 0; $i -lt 30; $i++) {
+for ($i = 0; $i -lt 60; $i++) {
     Start-Sleep -Seconds 1
     if (Test-Path $TunnelLog) {
         $match = Select-String -Path $TunnelLog -Pattern "https://[a-z0-9-]+\.trycloudflare\.com" | Select-Object -First 1
